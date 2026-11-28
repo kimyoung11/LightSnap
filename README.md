@@ -23,11 +23,11 @@
 | 플랫폼 | 현재 버전 | 구현 / 시작하기 |
 | --- | --- | --- |
 | macOS 13+ | 0.2.0 | Swift · AppKit · 기존 [빌드와 실행](#빌드와-실행) |
-| Windows 10 1607+ / 11 x64 | 0.1.1 첫 버전 | C++ · Win32 · **[Windows 실행·단축키·빌드 안내](windows/README.md)** |
+| Windows 10 1607+ / 11 x64 | 0.1.1 테스트 배포 (prerelease) | C++ · Win32 · **[Windows 실행·단축키·빌드 안내](windows/README.md)** |
 
 Windows판은 절반·4/6분할·⅓·⅔·최대화·최초 배치 복원·다음 모니터·좌우 크기 순환·단축키 편집·로그인 실행·트레이와 진단을 구현합니다. 기본 단축키는 **Ctrl+Alt**, 다음 모니터는 **Ctrl+Alt+Shift+→**입니다. Electron·.NET 설치와 계정 연결이 필요 없습니다.
 
-Windows 배포 ZIP은 **[GitHub Releases에서 다운로드](https://github.com/kimyoung11/LightSnap/releases/download/windows-v0.1.1/LightSnap-0.1.1-Windows-x64.zip)**합니다. [릴리스 안내](https://github.com/kimyoung11/LightSnap/releases/tag/windows-v0.1.1)에서 체크섬과 변경 내용을 확인할 수 있습니다. 압축을 풀고 `LightSnap.exe`를 실행하세요. 첫 버전은 서명되지 않은 테스트 빌드입니다. 자동 검사와 실제 Windows 데스크톱 수동 검증 범위는 [검증 기록](VALIDATION.md)에 구분합니다. 아래 macOS 권한·키 설명은 Mac 전용입니다.
+Windows 배포 ZIP은 **[GitHub Releases에서 다운로드](https://github.com/kimyoung11/LightSnap/releases/download/windows-v0.1.1/LightSnap-0.1.1-Windows-x64.zip)**합니다. [릴리스 안내](https://github.com/kimyoung11/LightSnap/releases/tag/windows-v0.1.1)에서 체크섬과 변경 내용을 확인할 수 있습니다. 압축을 풀고 `LightSnap.exe`를 실행하세요. 0.1.1은 서명되지 않은 테스트 배포본(prerelease)입니다. 자동 검사와 실제 Windows 데스크톱 수동 검증 범위는 [검증 기록](VALIDATION.md)에 구분합니다. 아래 macOS 권한·키 설명은 Mac 전용입니다.
 
 Windows 0.1.1은 CFG 등 메모리 보호와 배포 검증을 강화했습니다. **미서명이며 V3 실행 알림 해제는 확인되지 않았습니다.** [V3 알림·서명·검사 범위](docs/WINDOWS_SECURITY.md)를 확인하세요.
 
@@ -252,7 +252,9 @@ scripts/               빌드·검사·프로파일링
 - AX 호출은 직렬 작업 큐에서 처리하며 처리 중 반복 요청은 쌓지 않습니다. API 호출별 대기 한도는 150 ms이고 전체 동작은 그보다 길 수 있습니다.
 - 복원 이력은 앱을 종료하면 지워집니다. 분리된 모니터의 창을 복원할 때는 현재 화면으로 보정합니다.
 - 마우스 드래그 스냅 오버레이와 커스텀 그리드는 아직 지원하지 않습니다.
-- Windows 버전은 향후 범위이며 현재 코드는 macOS 전용입니다.
+- macOS 0.2.0과 Windows 0.1.1(C++17/Win32)을 별도로 구현합니다. Windows 10 1607+ / 11 x64용 테스트 ZIP을 배포하며 ARM64 네이티브 빌드는 제공하지 않습니다.
+- Windows 전역 단축키·다른 앱 제어·혼합 DPI·로그인 재실행은 실제 데스크톱 수동 검증이 남아 있습니다. CI 통과를 이 항목들의 완료로 해석하지 않습니다.
+- Windows 정식 Authenticode 서명과 V3 실환경 검증은 미완료입니다. macOS 기본 ad-hoc 서명도 Developer ID 서명·공증 완료를 뜻하지 않습니다.
 
 변경 기록은 [CHANGELOG.md](CHANGELOG.md), 기여 방법은 [CONTRIBUTING.md](CONTRIBUTING.md), 보안 안내는 [SECURITY.md](SECURITY.md)를 참고하세요.
 

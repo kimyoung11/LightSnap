@@ -13,7 +13,7 @@ codesign --verify --strict --verbose dist/LightSnap.app
 
 기본은 ad-hoc 서명, 빌드한 Mac의 아키텍처용 앱이다. 환경변수 `LIGHTSNAP_SIGN_IDENTITY`에 설치된 인증서를 지정하면 hardened runtime·timestamp 옵션으로 서명한다. 이 옵션만으로 공증이나 Gatekeeper 검증까지 완료되지는 않는다.
 
-macOS CI job은 소스 checkout → 도구 버전 → 회귀 검사 → 로컬 앱 빌드 → plist/서명 검증을 수행한다. Windows job은 MSVC x64 빌드·CTest 후 서명되지 않은 테스트 ZIP과 체크섬을 14일 아티팩트로 저장한다. CI가 GitHub Release를 자동 공개하지는 않는다. Windows 첫 버전은 사용자 요청에 따라 수동 Release로 제공한다. 인증서·공증·Release 업로드·태그 빌드·비밀정보 전용 스캔은 없다. 한 번의 macos-latest 빌드는 두 아키텍처 검증이 아니다.
+macOS CI job은 소스 checkout → 도구 버전 → 회귀 검사 → 로컬 앱 빌드 → plist/서명 검증을 수행한다. Windows job은 MSVC x64 빌드·CTest 후 서명되지 않은 테스트 ZIP과 체크섬을 14일 아티팩트로 저장한다. CI가 GitHub Release를 자동 공개하지는 않는다. Windows 0.1.0과 0.1.1은 수동 GitHub Release(prerelease)로 제공한다. CI에는 인증서 서명·공증·Release 자동 업로드·태그 기반 빌드·비밀정보 전용 스캔이 없다. 한 번의 macos-latest 빌드는 두 아키텍처 검증이 아니다.
 
 ## R01 — 버전 원본과 릴리스 메타데이터 (우선)
 
@@ -81,7 +81,7 @@ shasum -a 256 dist/LightSnap-final.zip > dist/LightSnap-final.zip.sha256
 
 ## Windows 테스트 배포
 
-`windows/README.md`의 CMake Release와 CTest를 먼저 통과시킨다. CI 아티팩트의 ZIP은 EXE와 Windows README만 포함하며 SHA256.txt를 함께 제공한다. MSVC 런타임은 정적 링크한다. 소스 ZIP에 빌드 폴더·PDB·개인 설정을 포함하지 않는다. 정식 Authenticode 인증서 서명과 설치 프로그램·자동 업데이트는 후속 작업이다. 키나 인증서를 저장소에 넣지 않는다. 서명되지 않은 테스트 빌드를 SmartScreen 검증 완료로 안내하지 않는다.
+`windows/README.md`의 CMake Release와 CTest를 먼저 통과시킨다. 0.1.1 CI ZIP에는 `LightSnap.exe`, `README.md`, `SECURITY.md`, `LightSnap.exe.sha256`, `security-report.json`, `antivirus-report.json`의 6개 파일을 포함한다. CI 아티팩트에는 ZIP과 `SHA256.txt`를 함께 제공하며 보관 기간은 14일이다. 수동 GitHub Release에는 ZIP과 `LightSnap-0.1.1-Windows-x64.zip.sha256`을 첨부한다. Release 첨부 파일은 이 아티팩트 보관 기간과 별개다. MSVC 런타임은 정적 링크한다. 소스 ZIP에 빌드 폴더·PDB·개인 설정을 포함하지 않는다. 정식 Authenticode 인증서 서명과 설치 프로그램·자동 업데이트는 후속 작업이다. 키나 인증서를 저장소에 넣지 않는다. 서명되지 않은 테스트 빌드를 SmartScreen 검증 완료로 안내하지 않는다.
 
 ## Windows 0.1.0 수동 Release
 
@@ -89,4 +89,6 @@ shasum -a 256 dist/LightSnap-final.zip > dist/LightSnap-final.zip.sha256
 
 ## Windows 0.1.1 보안 증거
 
-MSVC CFG/GS/SDL·ASLR/DEP/CET 호환 표시와 실제 PE 게이트, 요청한 파일에 대한 CI 호스트 Defender 검사 결과를 추가한다. Release에는 EXE·README·SECURITY.md·EXE 체크섬과 두 검사 JSON을 포함한다. `NotSigned`, `V3: not_tested`를 보존하며 Defender 결과를 V3 무탐지나 알림 해제로 표현하지 않는다. 정식 서명은 신뢰 인증서가 준비된 뒤 별도 수행한다.
+2026-10-20에 [windows-v0.1.1](https://github.com/kimyoung11/LightSnap/releases/tag/windows-v0.1.1)을 prerelease로 공개했다. [최종 패키징 CI](https://github.com/kimyoung11/LightSnap/actions/runs/39433428647)는 `eae4395` 기준으로 통과했으며 릴리스 태그 `8ee1269`까지의 후속 변경은 검증 기록과 개발 문서뿐이다.
+
+MSVC CFG/GS/SDL·ASLR/DEP/CET 호환 표시와 실제 PE 게이트, 요청한 파일에 대한 CI 호스트 Defender 검사 결과를 기록한다. Release에는 EXE·README·SECURITY.md·EXE 체크섬과 두 검사 JSON을 포함한다. `NotSigned`, `V3: not_tested`를 보존하며 Defender 결과를 V3 무탐지나 알림 해제로 표현하지 않는다. 정식 서명은 신뢰 인증서가 준비된 뒤 별도 수행한다.

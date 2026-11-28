@@ -1,5 +1,12 @@
 # Validation — macOS 0.2.0 / Windows 0.1.1
 
+## 배포 버전과 검증 대상
+
+- macOS 소스 버전은 0.2.0, Windows 소스·리소스·manifest·CI ZIP 버전은 0.1.1이다. Windows 지원 대상은 Windows 10 1607+ / 11 x64이며 ARM64 네이티브 빌드는 미제공이다.
+- Windows 0.1.1은 2026-10-20에 [prerelease](https://github.com/kimyoung11/LightSnap/releases/tag/windows-v0.1.1)로 공개했다. 릴리스 태그는 `8ee1269fe8f7a87b7a4862a484e36e91303338f8`을 가리킨다.
+- [최종 패키징 CI](https://github.com/kimyoung11/LightSnap/actions/runs/39433428647)의 대상은 `eae43958e439020381285a35b3c5a611c7a8a94f`이다. 태그까지의 후속 변경은 `VALIDATION.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT.md`, `docs/HANDOFF.md`뿐이며 실행 소스·빌드·CI 설정 변경은 없다. 태그 커밋 자체의 CI를 새로 실행한 것으로 기록하지 않는다.
+- 아래 결과는 기존 CI와 당시 검증 기록이다. 이번 문서 정합성 검토는 소스·릴리스·CI 상태를 대조했으며 앱 실행·Defender·V3·코드 서명을 새로 수행하지 않았다.
+
 ## Windows 0.1.1 보안 보강
 
 - 사용자 보고: V3에서 EXE 실행 시 ‘한 번만 실행’ 선택지. 정확한 경고 전문·제품/엔진 버전·악성코드 진단명은 미제공으로 평판 알림으로 추정하며 악성 진단 확정/오탐 해제로 기록하지 않습니다.

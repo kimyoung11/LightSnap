@@ -1,6 +1,12 @@
 # 기능 확장 제안
 
-Windows 0.1.0 첫 이식은 `windows/`에 구현되어 있으며 Windows 수동 검증은 별도 남아 있다. 아래 기능 확장은 제안이며 아직 구현되지 않았다. 현재 0.2.0의 모니터 이동·자동 실행·좌우 크기 순환은 완료된 기능이므로 다시 개발할 항목에 넣지 않는다. 버전 구분은 계획 예시이며 확정 일정이 아니다.
+현재 기준은 macOS 0.2.0과 Windows 0.1.1이다. Windows판은 `windows/`의 C++17/Win32 구현이며 Windows 10 1607+ / 11 x64용 [테스트 배포본(prerelease)](https://github.com/kimyoung11/LightSnap/releases/tag/windows-v0.1.1)을 제공한다. Windows ARM64 네이티브 빌드는 미제공이다.
+
+두 플랫폼의 분할 배치·복원·단축키 편집·다음 모니터 이동·로그인 실행 설정·좌우 크기 순환은 구현되어 있으므로 신규 개발 항목에 넣지 않는다. 구현과 실환경 검증은 별개다. Windows 실제 전역 키·외부 앱 제어·혼합 DPI·재로그인 및 macOS 0.2.0의 실제 다중 모니터·로그인 실행·새 설정 UI 확인은 [검증 기록](../VALIDATION.md)의 미확인 항목으로 유지한다.
+
+Windows 0.1.1의 빌드·CTest·PE 보호 검사는 CI를 통과했지만 정식 코드 서명은 `NotSigned`, V3 실환경 검사는 `not_tested`다. Defender 파일 검사 결과를 V3 통과나 경고 해제 완료로 표시하지 않는다.
+
+아래 기능 확장은 아직 구현되지 않은 macOS 중심 제안이다. AX·bundle ID·VoiceOver 등 플랫폼별 완료 조건을 Windows에 적용하려면 별도 설계가 필요하다. 버전 구분은 계획 예시이며 확정 일정이 아니다.
 
 ## 우선순위
 
